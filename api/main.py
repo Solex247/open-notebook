@@ -140,6 +140,8 @@ async def lifespan(app: FastAPI):
     try:
         from open_notebook.podcasts.migration import migrate_podcast_profiles
 
+import utils.transport
+import utils.session
         await migrate_podcast_profiles()
     except Exception as e:
         logger.warning(f"Podcast profile migration encountered errors: {e}")
